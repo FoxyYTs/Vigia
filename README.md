@@ -15,8 +15,8 @@ Desarrollo individual (José Andrés Daza Gallego).
 - **Aprendizaje automático:** pandas, scikit-learn
 - **Frontend / Móvil:** Flutter (web y móvil desde el mismo código)
 - **Infraestructura:** Docker Compose, Nginx, Cloudflare Tunnel
-- **Notificaciones:** Firebase Cloud Messaging, bot de Telegram (3 canales)
-- **Pruebas y calidad:** pytest (con PostGIS real) y ruff
+- **Notificaciones:** bot de Telegram (3 canales)
+- **Pruebas y calidad:** pytest (con PostGIS real), ruff, flutter_test y GitHub Actions
 
 ## Estructura
 
@@ -38,7 +38,10 @@ clases de servicios del diseño — ver los `models.py` de cada una para la refe
 
 ```bash
 cp .env.example .env   # y llenar con credenciales reales
-docker compose up --build
+(cd app && flutter pub get && flutter build web --release)   # sin esto la web responde 503
+docker compose up -d --build --wait
+docker compose exec backend python manage.py createsuperuser
+docker compose exec backend python manage.py cargar_municipios --ejecutar
 ```
 
 La API queda en `http://localhost:8080/api/`, el admin de Django en
@@ -115,7 +118,7 @@ Versión 0.8.1 (mejoras para producción en Play: rendimiento del mapa, clúster
   permisos. Ver `app/README.md`.
 - ✅ `MotorAlertas` (las 4 condiciones de alerta) y `DespachadorNotificaciones` por Telegram
   (canales público, privado e interno según la certeza de la alerta). Demo en vivo:
-  `python manage.py simular_alertas` (y `--limpiar` para borrarla). El push (FCM) llega con la app móvil.
+  `python manage.py simular_alertas` (y `--limpiar` para borrarla). El push (FCM) está pendiente (#43).
 - ✅ `ModeloRecurrencia` (I2): probabilidad de detecciones por celda de 0,1° para los 3 meses
   siguientes, con un gradient boosting por horizonte (AUC ≈ 0,89 en el último año, contra 0,86 de
   la recurrencia estacional). `python manage.py entrenar_modelo_recurrencia`; Celery Beat lo
@@ -129,7 +132,7 @@ Versión 0.8.1 (mejoras para producción en Play: rendimiento del mapa, clúster
     el 82 % de los meses con reporte tuvo detección satelital).
 - ✅ Producción en `https://vigia.foxyyts.qzz.io` (servidor propio con Docker Compose y túnel de
   Cloudflare, respaldo diario de la base). Ver [`DESPLIEGUE.md`](DESPLIEGUE.md).
-- 🟡 App Android `com.vigia.foxyyts` en prueba interna de Play Store.
+- 🟡 App Android `com.vigia.foxyyts` en prueba cerrada de Play Store.
 - ✅ Fotos de reportes (I5b): solo desde la cámara, con miniatura, comparación del EXIF con el
   reporte y purga según el estado (Ley 1581).
 - ⬜ Notificaciones push (FCM, #43).
