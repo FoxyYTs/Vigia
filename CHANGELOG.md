@@ -8,6 +8,7 @@ reconstruyeron a partir de los PR; la primera etiqueta publicada es `v0.4.0`.
 ## [Sin publicar]
 
 ### Cambiado
+- Despliegue: la imagen de Nginx compila la app Flutter Web en una etapa previa (Flutter 3.47.2 con el SHA-256 verificado), así que un clon limpio o un servidor sin Flutter puede servirla (#34). `desplegar.sh` ya no compila en el portátil ni copia con rsync, y no exige que el portátil esté en la rama desplegada. Desaparecen el montaje `./app` y la página 503 «sin build». El CI construye también esta imagen.
 - Correo de recuperación de contraseña: el código ya no va en el asunto (se veía en las notificaciones y en la bandeja sin abrir el correo) y el correo tiene una versión HTML con la estética de la app (barra verde con la marca, tarjeta y código destacado), además del texto plano.
 
 ### Corregido

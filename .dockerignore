@@ -1,0 +1,11 @@
+# Solo lo usa la imagen de Nginx (contexto en la raíz); el backend usa backend/.
+*
+!nginx/
+!app/
+app/build/
+app/.dart_tool/
+app/coverage/
+app/android/
+app/integration_test/
+app/test/
+app/test_driver/
