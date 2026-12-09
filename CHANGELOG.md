@@ -8,6 +8,7 @@ reconstruyeron a partir de los PR; la primera etiqueta publicada es `v0.4.0`.
 ## [Sin publicar]
 
 ### Cambiado
+- Web: la sesión se guarda en `sessionStorage` en vez de `localStorage` (#31). Recargar la página la conserva, pero al cerrar la pestaña hay que volver a iniciar sesión, y un XSS ya no puede llevarse un refresh que siga vivo después. Los tokens que dejó la 0.8 en `localStorage` se borran al abrir la app.
 - Correo de recuperación de contraseña: el código ya no va en el asunto (se veía en las notificaciones y en la bandeja sin abrir el correo) y el correo tiene una versión HTML con la estética de la app (barra verde con la marca, tarjeta y código destacado), además del texto plano.
 
 ### Corregido

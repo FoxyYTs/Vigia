@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../models/usuario.dart';
@@ -10,11 +11,13 @@ abstract class AlmacenTokens {
   Future<void> borrar();
 }
 
-/// Keystore en Android; en web, `localStorage` cifrado con WebCrypto
-/// (flutter_secure_storage_web).
+/// Keystore en Android. En web, `sessionStorage` cifrado con WebCrypto: la
+/// clave de cifrado queda al lado, así que el cifrado no protege de un XSS
+/// (eso lo hace la CSP); `sessionStorage` solo acota el robo a la pestaña
+/// abierta. Al cerrarla hay que volver a iniciar sesión (#31).
 class AlmacenTokensSeguro implements AlmacenTokens {
   AlmacenTokensSeguro([FlutterSecureStorage? storage])
-      : _storage = storage ?? const FlutterSecureStorage();
+      : _storage = storage ?? const FlutterSecureStorage(webOptions: WebOptions(useSessionStorage: true));
 
   static const _claveAccess = 'vigia_access';
   static const _claveRefresh = 'vigia_refresh';
@@ -23,6 +26,7 @@ class AlmacenTokensSeguro implements AlmacenTokens {
 
   @override
   Future<Tokens?> leer() async {
+    if (kIsWeb) await _borrarHeredado();
     try {
       final access = await _storage.read(key: _claveAccess);
       final refresh = await _storage.read(key: _claveRefresh);
@@ -45,6 +49,16 @@ class AlmacenTokensSeguro implements AlmacenTokens {
   Future<void> borrar() async {
     await _storage.delete(key: _claveAccess);
     await _storage.delete(key: _claveRefresh);
+  }
+
+  /// Hasta la 0.8 la web guardaba los tokens en `localStorage`.
+  static const _heredadoWeb = FlutterSecureStorage();
+
+  Future<void> _borrarHeredado() async {
+    try {
+      await _heredadoWeb.delete(key: _claveAccess);
+      await _heredadoWeb.delete(key: _claveRefresh);
+    } catch (_) {}
   }
 }
 
