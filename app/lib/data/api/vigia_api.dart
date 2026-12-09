@@ -124,6 +124,10 @@ class VigiaApi {
           Municipio.fromJson(m as Map<String, dynamic>),
       ];
 
+  /// Versión más vieja de la app que acepta el servidor (`GET /api/app/version/`).
+  Future<String> versionMinima() async =>
+      (await _enviar(() => _cliente.get(baseUrl.resolve('app/version/'), headers: _cabeceras())))['version_minima'] as String;
+
   /// Elimina la cuenta: el backend anonimiza los datos personales y revoca
   /// las sesiones (`DELETE /api/auth/yo/`, responde 204 sin cuerpo).
   Future<void> eliminarCuenta(String access) async {

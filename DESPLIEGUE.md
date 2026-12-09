@@ -100,6 +100,12 @@ son los que permiten leer las trazas de error de esa versión con `flutter symbo
 que guardarlos junto al AAB. R8 ya viene activo en release y los tiles del mapa ya se
 cachean en disco (flutter_map 8).
 
+**Forzar la actualización:** desde la 0.9.0 la app consulta `GET /api/app/version/` al
+abrir. Si su versión es menor que `APP_VERSION_MINIMA` del `.env`, muestra «Actualiza
+Vigía» con el enlace a Play. Subirla solo cuando la versión nueva ya esté publicada en
+producción, y aplicarla con `docker compose up -d backend`. Las versiones anteriores a la
+0.9.0 no hacen la consulta.
+
 Para medir el mapa en un celular conectado por USB (resumen en
 `app/build/mapa_31d_*.timeline_summary.json`):
 

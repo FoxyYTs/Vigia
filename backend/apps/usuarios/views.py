@@ -4,9 +4,11 @@ from django.contrib.gis.geos import MultiPolygon, Polygon
 from django.core.cache import cache
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db.models import Q
+from django.conf import settings
 from django.contrib.auth.password_validation import validate_password
+from drf_spectacular.utils import extend_schema, inline_serializer
 from rest_framework import generics, mixins, serializers, viewsets
-from rest_framework.decorators import action
+from rest_framework.decorators import action, api_view, permission_classes
 from rest_framework.exceptions import PermissionDenied
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
@@ -31,6 +33,14 @@ from apps.usuarios.serializers import (
     TokenVigiaSerializer,
     UsuarioSerializer,
 )
+
+
+@extend_schema(responses=inline_serializer("VersionApp", {"version_minima": serializers.CharField()}))
+@api_view(["GET"])
+@permission_classes([AllowAny])
+def version_app_view(request):
+    """Versión mínima de la app Android (`APP_VERSION_MINIMA`)."""
+    return Response({"version_minima": settings.APP_VERSION_MINIMA})
 
 
 class RegistroView(generics.CreateAPIView):

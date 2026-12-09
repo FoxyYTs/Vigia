@@ -265,6 +265,9 @@ INPE_QUEIMADAS_WFS_URL = env(
     default="https://terrabrasilis.dpi.inpe.br/queimadas/geoserver/wfs",
 )
 UNGRD_SOCRATA_APP_TOKEN = env("UNGRD_SOCRATA_APP_TOKEN", default="")
+# Versión más vieja de la app Android que el servidor acepta; las anteriores
+# muestran «Actualiza Vigía». Subirla solo cuando la API rompa compatibilidad.
+APP_VERSION_MINIMA = env("APP_VERSION_MINIMA", default="0.0.0")
 TELEGRAM_BOT_TOKEN = env("TELEGRAM_BOT_TOKEN", default="")
 TELEGRAM_CANAL_PUBLICO_ID = env("TELEGRAM_CANAL_PUBLICO_ID", default="")
 TELEGRAM_CANAL_PRIVADO_ID = env("TELEGRAM_CANAL_PRIVADO_ID", default="")
