@@ -203,7 +203,9 @@ SIMPLE_JWT = {
     "ACCESS_TOKEN_LIFETIME": timedelta(minutes=30),
     # Cada renovación entrega un refresh nuevo y revoca el anterior: un
     # refresh robado deja de servir en cuanto el dueño vuelve a usar la app.
-    "REFRESH_TOKEN_LIFETIME": timedelta(days=1),
+    # 30 días sin uso en Android; la web vence a la medianoche
+    # (apps/usuarios/tokens.py).
+    "REFRESH_TOKEN_LIFETIME": timedelta(days=30),
     "ROTATE_REFRESH_TOKENS": True,
     "BLACKLIST_AFTER_ROTATION": True,
     # Sin esto, el "último inicio de sesión" del Django Admin solo contaba el

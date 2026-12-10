@@ -8,6 +8,7 @@ reconstruyeron a partir de los PR; la primera etiqueta publicada es `v0.4.0`.
 ## [Sin publicar]
 
 ### Cambiado
+- Duración de la sesión según el cliente (#31): en la app Android, 30 días sin usarla (antes 1 día); cada vez que se abre, el plazo vuelve a empezar. En la web vence a la medianoche (hora de Colombia) del día en que se inició, aunque se renueve. La web se identifica con `X-Vigia-Cliente: web` al iniciar sesión; sin la cabecera (Android, también la 0.8.1) aplican los 30 días.
 - Correo de recuperación de contraseña: el código ya no va en el asunto (se veía en las notificaciones y en la bandeja sin abrir el correo) y el correo tiene una versión HTML con la estética de la app (barra verde con la marca, tarjeta y código destacado), además del texto plano.
 
 ### Corregido
