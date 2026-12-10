@@ -11,7 +11,9 @@ abstract class AlmacenTokens {
 }
 
 /// Keystore en Android; en web, `localStorage` cifrado con WebCrypto
-/// (flutter_secure_storage_web).
+/// (flutter_secure_storage_web). En web la clave de cifrado queda al lado, así
+/// que el cifrado no protege de un XSS: eso lo hace la CSP, y el servidor
+/// vence la sesión web a la medianoche (#31).
 class AlmacenTokensSeguro implements AlmacenTokens {
   AlmacenTokensSeguro([FlutterSecureStorage? storage])
       : _storage = storage ?? const FlutterSecureStorage();

@@ -81,9 +81,12 @@ class PanelFiltros extends StatelessWidget {
 /// Con [brillo] oscuro, INPE se aclara para íconos y leyendas (el morado da
 /// 1,5:1 sobre el fondo oscuro). Los círculos del mapa no lo necesitan: llevan
 /// borde blanco.
-Color colorFuente(FuenteSatelital? f, [Brightness brillo = Brightness.light]) => f == FuenteSatelital.inpeQueimadas
-    ? (brillo == Brightness.dark ? VigiaColors.inpeOscuro : VigiaColors.inpe)
-    : VigiaColors.firms;
+Color colorFuente(FuenteSatelital? f, [Brightness brillo = Brightness.light]) {
+  final oscuro = brillo == Brightness.dark;
+  return f == FuenteSatelital.inpeQueimadas
+      ? (oscuro ? VigiaColors.inpeOscuro : VigiaColors.inpe)
+      : (oscuro ? VigiaColors.firmsOscuro : VigiaColors.firms);
+}
 
 /// Tramos de probabilidad de la capa de predicción (de menor a mayor).
 const tramosPuntaje = [

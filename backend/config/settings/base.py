@@ -170,7 +170,7 @@ REST_FRAMEWORK = {
 # Documentación OpenAPI (/api/schema/ y /api/docs/).
 SPECTACULAR_SETTINGS = {
     "TITLE": "API de Vigía",
-    "VERSION": "0.8.1",
+    "VERSION": "0.9.0",
     "DESCRIPTION": """
 Alertas tempranas de incendios forestales en Colombia. Los endpoints marcados como públicos
 no piden sesión y forman una API de **datos abiertos**, con un límite de 20.000 consultas
@@ -203,7 +203,9 @@ SIMPLE_JWT = {
     "ACCESS_TOKEN_LIFETIME": timedelta(minutes=30),
     # Cada renovación entrega un refresh nuevo y revoca el anterior: un
     # refresh robado deja de servir en cuanto el dueño vuelve a usar la app.
-    "REFRESH_TOKEN_LIFETIME": timedelta(days=1),
+    # 30 días sin uso en Android; la web vence a la medianoche
+    # (apps/usuarios/tokens.py).
+    "REFRESH_TOKEN_LIFETIME": timedelta(days=30),
     "ROTATE_REFRESH_TOKENS": True,
     "BLACKLIST_AFTER_ROTATION": True,
     # Sin esto, el "último inicio de sesión" del Django Admin solo contaba el
@@ -265,6 +267,9 @@ INPE_QUEIMADAS_WFS_URL = env(
     default="https://terrabrasilis.dpi.inpe.br/queimadas/geoserver/wfs",
 )
 UNGRD_SOCRATA_APP_TOKEN = env("UNGRD_SOCRATA_APP_TOKEN", default="")
+# Versión más vieja de la app Android que el servidor acepta; las anteriores
+# muestran «Actualiza Vigía». Subirla solo cuando la API rompa compatibilidad.
+APP_VERSION_MINIMA = env("APP_VERSION_MINIMA", default="0.0.0")
 TELEGRAM_BOT_TOKEN = env("TELEGRAM_BOT_TOKEN", default="")
 TELEGRAM_CANAL_PUBLICO_ID = env("TELEGRAM_CANAL_PUBLICO_ID", default="")
 TELEGRAM_CANAL_PRIVADO_ID = env("TELEGRAM_CANAL_PRIVADO_ID", default="")

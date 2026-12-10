@@ -25,6 +25,8 @@ import 'screens/reportes_screen.dart';
 import 'screens/recuperar_screen.dart';
 import 'screens/registro_screen.dart';
 import 'screens/rutas.dart';
+import 'widgets/mapa_base.dart';
+import 'widgets/verificar_version.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -33,6 +35,7 @@ Future<void> main() async {
   // Se espera para que el primer frame salga ya con el tema elegido.
   final preferencias = PreferenciasProvider(almacen: const FlutterSecureStorage());
   await preferencias.cargar();
+  precargarMapaOscuro();
   runApp(VigiaApp(api: api, auth: auth, preferencias: preferencias));
 }
 
@@ -67,7 +70,7 @@ class VigiaApp extends StatelessWidget {
             value: Theme.of(context).brightness == Brightness.dark
                 ? SystemUiOverlayStyle.light
                 : SystemUiOverlayStyle.dark,
-            child: child!,
+            child: VerificarVersion(api: api, child: child!),
           ),
           locale: const Locale('es', 'CO'),
           supportedLocales: const [Locale('es', 'CO'), Locale('es')],
