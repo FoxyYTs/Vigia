@@ -21,7 +21,10 @@ class VigiaColors {
   /// leyenda: el color nunca es la única señal).
   static const firms = Color(0xFFD9531E);
   static const inpe = Color(0xFF7B1E5A);
-  static const inpeOscuro = Color(0xFFE08BC4); // INPE en íconos con el tema oscuro
+  // Con el tema oscuro (mapa Fiord): ≥ 3:1 sobre el azul del mapa y sobre la
+  // superficie, y distinguibles entre sí con daltonismo (naranja vs. lavanda).
+  static const firmsOscuro = Color(0xFFFF8250);
+  static const inpeOscuro = Color(0xFFC9A0FF);
 }
 
 /// Tema claro u oscuro con la misma marca. Las pantallas toman sus colores

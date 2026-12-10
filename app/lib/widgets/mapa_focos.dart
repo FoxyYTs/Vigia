@@ -146,16 +146,20 @@ class _CapaFocosState extends State<_CapaFocos> {
   List<Foco>? _focosPrevios;
   int? _zoomPrevio;
   bool? _agruparPrevio;
+  Brightness? _brilloPrevio;
   List<CircleMarker<Foco>> _sueltos = const [];
   List<Marker> _grupos = const [];
 
   /// Solo se reagrupa al cambiar la lista o el zoom entero, no en cada frame
   /// del arrastre.
-  void _agrupar(int zoom, bool agrupar) {
-    if (identical(widget.focos, _focosPrevios) && zoom == _zoomPrevio && agrupar == _agruparPrevio) return;
+  void _agrupar(int zoom, bool agrupar, Brightness brillo) {
+    if (identical(widget.focos, _focosPrevios) && zoom == _zoomPrevio && agrupar == _agruparPrevio && brillo == _brilloPrevio) {
+      return;
+    }
     _focosPrevios = widget.focos;
     _zoomPrevio = zoom;
     _agruparPrevio = agrupar;
+    _brilloPrevio = brillo;
     final grupos = !agrupar || zoom >= zoomSinAgrupar ? const <GrupoFocos>[] : agruparFocos(widget.focos, zoom);
     final agrupados = Set<Foco>.identity()..addAll([for (final g in grupos) if (g.focos.length >= tamanoMinimoGrupo) ...g.focos]);
     _sueltos = [
@@ -167,7 +171,7 @@ class _CapaFocosState extends State<_CapaFocos> {
             radius: _radio(f),
             // Opaco: con transparencia, CircleLayer pinta cada borde con su
             // propio drawCircle (5000 llamadas) en vez de un lote de drawPoints.
-            color: colorFuente(f.fuente),
+            color: colorFuente(f.fuente, brillo),
             borderColor: Colors.white,
             borderStrokeWidth: 0.8,
             hitValue: f,
@@ -184,6 +188,7 @@ class _CapaFocosState extends State<_CapaFocos> {
     _agrupar(
       MapCamera.of(context).zoom.floor(),
       context.select<PreferenciasProvider, bool>((p) => p.agruparFocos),
+      Theme.of(context).brightness,
     );
     return Stack(
       children: [
@@ -220,7 +225,7 @@ class _MarcaGrupo extends StatelessWidget {
           decoration: BoxDecoration(
             color: Colors.white,
             shape: BoxShape.circle,
-            border: Border.all(color: colorFuente(grupo.fuentePrincipal), width: 3),
+            border: Border.all(color: colorFuente(grupo.fuentePrincipal, Theme.of(context).brightness), width: 3),
             boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 3, offset: Offset(0, 1))],
           ),
           child: Center(

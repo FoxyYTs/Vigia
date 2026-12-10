@@ -89,6 +89,14 @@ void main() {
       for (final f in FuenteSatelital.values) {
         expect(contraste(colorFuente(f, brillo), c.surface), greaterThanOrEqualTo(3), reason: '$f');
       }
+      // En oscuro los focos van sobre el mapa Fiord: tonos medidos en el celular.
+      if (brillo == Brightness.dark) {
+        for (final fondo in const [Color(0xFF3D4A60), Color(0xFF46546C), Color(0xFF355572)]) {
+          for (final f in FuenteSatelital.values) {
+            expect(contraste(colorFuente(f, brillo), fondo), greaterThanOrEqualTo(3), reason: '$f sobre $fondo');
+          }
+        }
+      }
       // Barra de progreso de Estadísticas: componente gráfico, basta 3:1.
       expect(contraste(c.secondary, c.tertiaryContainer), greaterThanOrEqualTo(3));
     });
