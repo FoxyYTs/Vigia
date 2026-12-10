@@ -23,8 +23,6 @@ class MapaScreen extends StatefulWidget {
   State<MapaScreen> createState() => _MapaScreenState();
 }
 
-final _temaMapa = construirTemaVigia();
-
 class _MapaScreenState extends State<MapaScreen> {
   final _mapa = MapController();
   // Misma instancia en cada build: los cambios de FocosProvider que redibujan
@@ -81,10 +79,9 @@ class _MapaScreenState extends State<MapaScreen> {
     final ancho = MediaQuery.sizeOf(context).width >= 900;
     final p = context.watch<FocosProvider>();
 
-    // El mapa es siempre claro: lo que flota encima (botones, contador,
-    // avisos, detalle del foco) usa el tema claro aunque la app esté en oscuro.
+    // El mapa base sigue el tema de la app (#102), y lo que flota encima también.
     final areaMapa = Theme(
-      data: _temaMapa,
+      data: Theme.of(context),
       child: Stack(
       children: [
         _mapaFocos,

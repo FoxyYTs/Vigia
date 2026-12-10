@@ -5,7 +5,6 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:provider/provider.dart';
 
-import '../core/theme/vigia_theme.dart';
 import '../data/models/foco.dart';
 import '../providers/focos_provider.dart';
 import '../providers/historico_provider.dart';
@@ -13,6 +12,7 @@ import '../providers/prediccion_provider.dart';
 import '../providers/preferencias_provider.dart';
 import 'agrupar_focos.dart';
 import 'formato.dart';
+import 'mapa_base.dart';
 import 'panel_filtros.dart' show colorFuente, colorPuntaje, coloresHistorico;
 
 /// Rectángulo que contiene el territorio continental e insular de Colombia.
@@ -76,12 +76,7 @@ class _MapaFocosState extends State<MapaFocos> {
           onTap: (_, _) => context.read<FocosProvider>().seleccionar(null),
         ),
         children: [
-          // Claro también con la app en oscuro: los mapas base oscuros raster no
-          // convencieron (ver #102, migración a MapLibre).
-          TileLayer(
-            urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-            userAgentPackageName: 'com.vigia.foxyyts',
-          ),
+          const MapaBase(),
           if (historico.isNotEmpty) PolygonLayer(polygons: historico),
           // Debajo de los focos: la predicción es contexto, los focos son lo observado.
           if (zonas.isNotEmpty)
@@ -106,14 +101,14 @@ class _MapaFocosState extends State<MapaFocos> {
           // Plegable: en pantallas angostas la línea completa se cortaba.
           RichAttributionWidget(
             alignment: AttributionAlignment.bottomLeft,
-            // Con tooltip; el color es fijo porque el mapa siempre es claro.
             openButton: (context, abrir) => IconButton(
               tooltip: 'Fuentes y atribuciones',
               onPressed: abrir,
-              icon: const Icon(Icons.info_outlined, color: VigiaColors.texto),
+              icon: const Icon(Icons.info_outlined),
             ),
             attributions: [
               const TextSourceAttribution('OpenStreetMap contributors'),
+              const TextSourceAttribution('OpenFreeMap · OpenMapTiles', prependCopyright: false),
               const TextSourceAttribution('NASA FIRMS', prependCopyright: false),
               const TextSourceAttribution('INPE', prependCopyright: false),
               const TextSourceAttribution('UNGRD', prependCopyright: false),
@@ -255,7 +250,7 @@ class _AnilloSeleccion extends StatelessWidget {
           point: seleccionado.posicion,
           radius: _radio(seleccionado) + 6,
           color: Colors.transparent,
-          borderColor: VigiaColors.texto, // el mapa siempre es claro
+          borderColor: Theme.of(context).colorScheme.onSurface,
           borderStrokeWidth: 2.5,
         ),
       ],
