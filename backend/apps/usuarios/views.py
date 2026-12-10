@@ -23,6 +23,7 @@ from apps.usuarios.models import EntidadPublica, Municipio, Usuario
 from apps.usuarios.permissions import EsAdministrador, EsStaff
 from apps.usuarios.recuperacion import usar_codigo, generar_codigo
 from apps.usuarios.tasks import enviar_codigo_recuperacion
+from apps.usuarios.tokens import RefrescoVigiaSerializer
 from apps.usuarios.serializers import (
     EntidadSerializer,
     GestionUsuarioSerializer,
@@ -114,6 +115,7 @@ class TokenView(TokenObtainPairView):
 class RefrescoView(TokenRefreshView):
     """Con ROTATE_REFRESH_TOKENS devuelve también un refresh nuevo."""
 
+    serializer_class = RefrescoVigiaSerializer
     throttle_classes = [ScopedRateThrottle]
     throttle_scope = "refresco"
 

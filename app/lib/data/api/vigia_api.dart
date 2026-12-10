@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:http/http.dart' as http;
 import 'package:latlong2/latlong.dart';
 
@@ -49,7 +50,8 @@ class VigiaApi {
     final json = await _enviar(
       () => _cliente.post(
         baseUrl.resolve('auth/token/'),
-        headers: _cabeceras(),
+        // La sesión web vence a la medianoche; la de Android, a los 30 días sin uso.
+        headers: {..._cabeceras(), if (kIsWeb) 'X-Vigia-Cliente': 'web'},
         body: jsonEncode({'username': username, 'password': password}),
       ),
       mensaje401: 'Usuario o contraseña incorrectos.',
