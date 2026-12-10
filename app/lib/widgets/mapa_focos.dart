@@ -214,7 +214,7 @@ class _MarcaGrupo extends StatelessWidget {
   Widget build(BuildContext context) {
     final n = grupo.focos.length;
     final brillo = Theme.of(context).brightness;
-    // En oscuro, invertido: fondo azul noche (como el mapa Fiord, más oscuro)
+    // En oscuro, invertido: fondo verde bosque (el de Vigía, oscurecido)
     // y número blanco, para que el borde de color sea lo que resalte.
     final oscuro = brillo == Brightness.dark;
     return Semantics(
@@ -227,7 +227,7 @@ class _MarcaGrupo extends StatelessWidget {
         ),
         child: DecoratedBox(
           decoration: BoxDecoration(
-            color: oscuro ? const Color(0xFF1E2535) : Colors.white,
+            color: oscuro ? const Color(0xFF143A2A) : Colors.white,
             shape: BoxShape.circle,
             border: Border.all(color: colorFuente(grupo.fuentePrincipal, brillo), width: 3),
             boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 3, offset: Offset(0, 1))],
