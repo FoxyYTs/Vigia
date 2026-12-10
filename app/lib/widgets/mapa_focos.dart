@@ -213,6 +213,10 @@ class _MarcaGrupo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final n = grupo.focos.length;
+    final brillo = Theme.of(context).brightness;
+    // En oscuro, invertido: fondo azul noche (como el mapa Fiord, más oscuro)
+    // y número blanco, para que el borde de color sea lo que resalte.
+    final oscuro = brillo == Brightness.dark;
     return Semantics(
       button: true,
       excludeSemantics: true,
@@ -223,15 +227,15 @@ class _MarcaGrupo extends StatelessWidget {
         ),
         child: DecoratedBox(
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: oscuro ? const Color(0xFF1E2535) : Colors.white,
             shape: BoxShape.circle,
-            border: Border.all(color: colorFuente(grupo.fuentePrincipal, Theme.of(context).brightness), width: 3),
+            border: Border.all(color: colorFuente(grupo.fuentePrincipal, brillo), width: 3),
             boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 3, offset: Offset(0, 1))],
           ),
           child: Center(
             child: Text(
               n >= 1000 ? '${(n / 1000).round()} mil' : '$n',
-              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFF1A1F1C)),
+              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: oscuro ? Colors.white : const Color(0xFF1A1F1C)),
             ),
           ),
         ),
