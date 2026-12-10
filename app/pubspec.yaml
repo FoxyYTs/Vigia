@@ -45,6 +45,7 @@ dependencies:
   url_launcher: ^6.3.3
   skeletonizer: ^3.0.0
   flutter_map_vector_tiles: ^2.12.0
+  package_info_plus: ^10.2.2
 
 dev_dependencies:
   flutter_test:
