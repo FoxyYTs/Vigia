@@ -110,6 +110,8 @@ flutter drive --profile --no-dds -d <id> \
   --target=integration_test/rendimiento_mapa_test.dart
 ```
 
+Con `--dart-define=MAPA_RASTER=true` el mapa oscuro usa OpenStreetMap raster en vez del vectorial, para comparar. El modo (claro u oscuro) es el del sistema del celular: `adb shell cmd uimode night yes|no`.
+
 ## Pendientes de configuración (panel de Cloudflare)
 
 - ✅ **Access** sobre `vigia.foxyyts.qzz.io/admin/` (configurado el 2-nov-2026).

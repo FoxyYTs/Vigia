@@ -7,6 +7,11 @@ reconstruyeron a partir de los PR; la primera etiqueta publicada es `v0.4.0`.
 
 ## [Sin publicar]
 
+### Agregado
+- Mapa oscuro (#102): con el tema oscuro, el mapa base es vectorial (estilo Fiord de OpenFreeMap, gratis y sin clave) con `flutter_map_vector_tiles`, sin cambiar de motor: clústeres, brújula, selección y accesibilidad siguen iguales. El estilo va dentro de la app (`app/assets/mapa/fiord.json`, generado con `scripts/estilo_mapa_oscuro.py`): etiquetas sin mayúsculas y departamentos y países más tenues, y carga desde el arranque. En claro se queda OpenStreetMap.
+- Colores del tema oscuro: focos FIRMS coral `#FF8A65` e INPE azul cielo `#8EC5FF` (3:1 o más sobre el mapa, con prueba) y clústeres en verde bosque `#143A2A` con el número en blanco. Los controles sobre el mapa siguen el tema de la app.
+- Prueba de rendimiento: fase `mapa_31d_quieto` (mapa en reposo) y `--dart-define=MAPA_RASTER=true` para comparar contra OpenStreetMap.
+
 ### Cambiado
 - Correo de recuperación de contraseña: el código ya no va en el asunto (se veía en las notificaciones y en la bandeja sin abrir el correo) y el correo tiene una versión HTML con la estética de la app (barra verde con la marca, tarjeta y código destacado), además del texto plano.
 
