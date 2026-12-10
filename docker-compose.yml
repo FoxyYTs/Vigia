@@ -113,7 +113,10 @@ services:
 
   nginx:
     logging: *logging
-    build: ./nginx
+    # Contexto en la raíz: la imagen compila app/ (Flutter Web) en una etapa previa.
+    build:
+      context: .
+      dockerfile: nginx/Dockerfile
     restart: unless-stopped
     # Solo accesible en localhost — cloudflared llega por la red interna
     # de Docker (nginx:80), no por este puerto. Publicado en 127.0.0.1
@@ -127,11 +130,6 @@ services:
     volumes:
       - static_files:/app/staticfiles:ro
       - media_files:/app/media:ro
-      # Flutter Web: se monta app/ completa (existe siempre en el repo) y
-      # Nginx sirve app/build/web. Montar directamente app/build/web haría
-      # que Docker la creara vacía y con dueño root si aún no hay build.
-      # Mismo origen que /api, así que no hace falta CORS.
-      - ./app:/srv/app:ro
 
   cloudflared:
     logging: *logging

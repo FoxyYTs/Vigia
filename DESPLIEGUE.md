@@ -16,7 +16,7 @@ desarrollo también mandaría alertas reales al canal.
 
 ## Desplegar una versión
 
-Desde el portátil, en `main` actualizado y sin cambios locales (release por PR `develop` → `main`):
+Desde el portátil (release por PR `develop` → `main`). El portátil solo resuelve la rama o el tag; el servidor compila todo, la app web incluida:
 
 ```bash
 export VIGIA_SERVIDOR=usuario@servidor
@@ -25,16 +25,14 @@ scripts/desplegar.sh          # main; o scripts/desplegar.sh <rama|tag>
 
 El script:
 
-1. Se niega a seguir si el portátil tiene cambios o no está en el commit que se va a
-   desplegar: el build web se compila en el portátil y debe coincidir con el código del
-   servidor.
-2. Compila la app web.
-3. Corre `respaldar_bd.sh` en el servidor (respaldo previo al despliegue).
-4. Deja el servidor en ese commit exacto (`git checkout --detach`).
-5. Copia `app/build/web` con rsync.
-6. Corre `docker compose up -d --build --wait` (las migraciones se aplican al arrancar el
-   backend; `--wait` espera los healthchecks) y borra las imágenes viejas.
-7. Comprueba que la API y la web respondan 200 y que ningún contenedor quede `restarting`
+1. Resuelve la rama o el tag a un commit.
+2. Corre `respaldar_bd.sh` en el servidor (respaldo previo al despliegue).
+3. Deja el servidor en ese commit exacto (`git checkout --detach`).
+4. Corre `docker compose up -d --build --wait` y borra las imágenes viejas. La imagen de
+   Nginx compila Flutter Web en una etapa previa (#34; la primera vez tarda unos minutos
+   en bajar el SDK). Las migraciones se aplican al arrancar el backend y `--wait` espera
+   los healthchecks.
+5. Comprueba que la API y la web respondan 200 y que ningún contenedor quede `restarting`
    o `unhealthy`.
 
 ## `.env` del servidor (`~/Vigia/.env`, permisos 600)

@@ -74,6 +74,8 @@ jobs:
             -e DJANGO_ALLOWED_HOSTS=vigia.example.org \
             -e DATABASE_URL=postgis://x:y@localhost:5432/z \
             vigia-backend sh -c "python -c 'import config.celery' && python manage.py check --deploy --fail-level ERROR"
+      - name: Construir la imagen de Nginx (compila Flutter Web)
+        run: docker build -f nginx/Dockerfile -t vigia-nginx .
 
   app:
     runs-on: ubuntu-24.04

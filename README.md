@@ -38,8 +38,7 @@ clases de servicios del diseño — ver los `models.py` de cada una para la refe
 
 ```bash
 cp .env.example .env   # y llenar con credenciales reales
-(cd app && flutter pub get && flutter build web --release)   # sin esto la web responde 503
-docker compose up -d --build --wait
+docker compose up -d --build --wait   # la imagen de Nginx compila la app web
 docker compose exec backend python manage.py createsuperuser
 docker compose exec backend python manage.py cargar_municipios --ejecutar
 ```
