@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:http/http.dart' as http;
 import 'package:latlong2/latlong.dart';
 
@@ -49,7 +50,8 @@ class VigiaApi {
     final json = await _enviar(
       () => _cliente.post(
         baseUrl.resolve('auth/token/'),
-        headers: _cabeceras(),
+        // La sesión web vence a la medianoche; la de Android, a los 30 días sin uso.
+        headers: {..._cabeceras(), if (kIsWeb) 'X-Vigia-Cliente': 'web'},
         body: jsonEncode({'username': username, 'password': password}),
       ),
       mensaje401: 'Usuario o contraseña incorrectos.',
@@ -123,6 +125,10 @@ class VigiaApi {
         for (final m in await _enviarLista(() => _cliente.get(baseUrl.resolve('municipios/'), headers: _cabeceras())))
           Municipio.fromJson(m as Map<String, dynamic>),
       ];
+
+  /// Versión más vieja de la app que acepta el servidor (`GET /api/app/version/`).
+  Future<String> versionMinima() async =>
+      (await _enviar(() => _cliente.get(baseUrl.resolve('app/version/'), headers: _cabeceras())))['version_minima'] as String;
 
   /// Elimina la cuenta: el backend anonimiza los datos personales y revoca
   /// las sesiones (`DELETE /api/auth/yo/`, responde 204 sin cuerpo).

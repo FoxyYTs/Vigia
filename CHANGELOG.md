@@ -7,8 +7,12 @@ reconstruyeron a partir de los PR; la primera etiqueta publicada es `v0.4.0`.
 
 ## [Sin publicar]
 
+### Agregado
+- Versión mínima de la app: `GET /api/app/version/` devuelve `APP_VERSION_MINIMA` (del `.env`, por defecto `0.0.0`). Si la app Android es más vieja, muestra «Actualiza Vigía» con el enlace a Google Play en lugar de la app. Sin red o con error del servidor, la app abre normal; en web no aplica.
+
 ### Cambiado
 - Despliegue: la imagen de Nginx compila la app Flutter Web en una etapa previa (Flutter 3.47.2 con el SHA-256 verificado), así que un clon limpio o un servidor sin Flutter puede servirla (#34). `desplegar.sh` ya no compila en el portátil ni copia con rsync, y no exige que el portátil esté en la rama desplegada. Desaparecen el montaje `./app` y la página 503 «sin build». El CI construye también esta imagen.
+- Duración de la sesión según el cliente (#31): en la app Android, 30 días sin usarla (antes 1 día); cada vez que se abre, el plazo vuelve a empezar. En la web vence a la medianoche (hora de Colombia) del día en que se inició, aunque se renueve. La web se identifica con `X-Vigia-Cliente: web` al iniciar sesión; sin la cabecera (Android, también la 0.8.1) aplican los 30 días.
 - Correo de recuperación de contraseña: el código ya no va en el asunto (se veía en las notificaciones y en la bandeja sin abrir el correo) y el correo tiene una versión HTML con la estética de la app (barra verde con la marca, tarjeta y código destacado), además del texto plano.
 
 ### Corregido

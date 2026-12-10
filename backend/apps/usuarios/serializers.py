@@ -2,8 +2,11 @@ from django.contrib.auth.password_validation import validate_password
 from django.utils import timezone
 from rest_framework import serializers
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
+from rest_framework_simplejwt.token_blacklist.models import OutstandingToken
+from rest_framework_simplejwt.utils import datetime_from_epoch
 
 from apps.usuarios.models import EntidadPublica, Municipio, Usuario
+from apps.usuarios.tokens import CLIENTE_WEB, RefreshVigia
 
 
 # Versión de la política de tratamiento de datos publicada en /privacidad.html.
@@ -100,7 +103,11 @@ class RegistroSerializer(serializers.ModelSerializer):
 
 class TokenVigiaSerializer(TokenObtainPairSerializer):
     """Agrega el rol al JWT para que la app decida qué pantallas mostrar sin
-    una llamada extra (la autorización real siempre se valida en el backend)."""
+    una llamada extra (la autorización real siempre se valida en el backend).
+    La app web se identifica con `X-Vigia-Cliente: web` y su sesión vence a
+    la medianoche; la de Android dura 30 días sin uso (tokens.py)."""
+
+    token_class = RefreshVigia
 
     @classmethod
     def get_token(cls, usuario):
@@ -108,3 +115,17 @@ class TokenVigiaSerializer(TokenObtainPairSerializer):
         token["rol"] = usuario.rol
         token["username"] = usuario.username
         return token
+
+    def validate(self, attrs):
+        data = super().validate(attrs)
+        if self.context["request"].headers.get("X-Vigia-Cliente") == CLIENTE_WEB:
+            refresh = RefreshVigia(data["refresh"])
+            refresh["cli"] = CLIENTE_WEB
+            refresh.set_exp()
+            # El token sale de nuevo con otro vencimiento: el registro de
+            # tokens emitidos (para revocarlos) tiene que guardar este.
+            OutstandingToken.objects.filter(jti=refresh["jti"]).update(
+                token=str(refresh), expires_at=datetime_from_epoch(refresh["exp"])
+            )
+            data["refresh"] = str(refresh)
+        return data
