@@ -5,7 +5,6 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:provider/provider.dart';
 
-import '../core/theme/vigia_theme.dart';
 import '../data/models/foco.dart';
 import '../providers/focos_provider.dart';
 import '../providers/historico_provider.dart';
@@ -13,6 +12,7 @@ import '../providers/prediccion_provider.dart';
 import '../providers/preferencias_provider.dart';
 import 'agrupar_focos.dart';
 import 'formato.dart';
+import 'mapa_base.dart';
 import 'panel_filtros.dart' show colorFuente, colorPuntaje, coloresHistorico;
 
 /// Rectángulo que contiene el territorio continental e insular de Colombia.
@@ -76,12 +76,7 @@ class _MapaFocosState extends State<MapaFocos> {
           onTap: (_, _) => context.read<FocosProvider>().seleccionar(null),
         ),
         children: [
-          // Claro también con la app en oscuro: los mapas base oscuros raster no
-          // convencieron (ver #102, migración a MapLibre).
-          TileLayer(
-            urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-            userAgentPackageName: 'com.vigia.foxyyts',
-          ),
+          const MapaBase(),
           if (historico.isNotEmpty) PolygonLayer(polygons: historico),
           // Debajo de los focos: la predicción es contexto, los focos son lo observado.
           if (zonas.isNotEmpty)
@@ -106,14 +101,14 @@ class _MapaFocosState extends State<MapaFocos> {
           // Plegable: en pantallas angostas la línea completa se cortaba.
           RichAttributionWidget(
             alignment: AttributionAlignment.bottomLeft,
-            // Con tooltip; el color es fijo porque el mapa siempre es claro.
             openButton: (context, abrir) => IconButton(
               tooltip: 'Fuentes y atribuciones',
               onPressed: abrir,
-              icon: const Icon(Icons.info_outlined, color: VigiaColors.texto),
+              icon: const Icon(Icons.info_outlined),
             ),
             attributions: [
               const TextSourceAttribution('OpenStreetMap contributors'),
+              const TextSourceAttribution('OpenFreeMap · OpenMapTiles', prependCopyright: false),
               const TextSourceAttribution('NASA FIRMS', prependCopyright: false),
               const TextSourceAttribution('INPE', prependCopyright: false),
               const TextSourceAttribution('UNGRD', prependCopyright: false),
@@ -151,16 +146,20 @@ class _CapaFocosState extends State<_CapaFocos> {
   List<Foco>? _focosPrevios;
   int? _zoomPrevio;
   bool? _agruparPrevio;
+  Brightness? _brilloPrevio;
   List<CircleMarker<Foco>> _sueltos = const [];
   List<Marker> _grupos = const [];
 
   /// Solo se reagrupa al cambiar la lista o el zoom entero, no en cada frame
   /// del arrastre.
-  void _agrupar(int zoom, bool agrupar) {
-    if (identical(widget.focos, _focosPrevios) && zoom == _zoomPrevio && agrupar == _agruparPrevio) return;
+  void _agrupar(int zoom, bool agrupar, Brightness brillo) {
+    if (identical(widget.focos, _focosPrevios) && zoom == _zoomPrevio && agrupar == _agruparPrevio && brillo == _brilloPrevio) {
+      return;
+    }
     _focosPrevios = widget.focos;
     _zoomPrevio = zoom;
     _agruparPrevio = agrupar;
+    _brilloPrevio = brillo;
     final grupos = !agrupar || zoom >= zoomSinAgrupar ? const <GrupoFocos>[] : agruparFocos(widget.focos, zoom);
     final agrupados = Set<Foco>.identity()..addAll([for (final g in grupos) if (g.focos.length >= tamanoMinimoGrupo) ...g.focos]);
     _sueltos = [
@@ -172,7 +171,7 @@ class _CapaFocosState extends State<_CapaFocos> {
             radius: _radio(f),
             // Opaco: con transparencia, CircleLayer pinta cada borde con su
             // propio drawCircle (5000 llamadas) en vez de un lote de drawPoints.
-            color: colorFuente(f.fuente),
+            color: colorFuente(f.fuente, brillo),
             borderColor: Colors.white,
             borderStrokeWidth: 0.8,
             hitValue: f,
@@ -189,6 +188,7 @@ class _CapaFocosState extends State<_CapaFocos> {
     _agrupar(
       MapCamera.of(context).zoom.floor(),
       context.select<PreferenciasProvider, bool>((p) => p.agruparFocos),
+      Theme.of(context).brightness,
     );
     return Stack(
       children: [
@@ -213,6 +213,10 @@ class _MarcaGrupo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final n = grupo.focos.length;
+    final brillo = Theme.of(context).brightness;
+    // En oscuro, invertido: fondo verde bosque (el de Vigía, oscurecido)
+    // y número blanco, para que el borde de color sea lo que resalte.
+    final oscuro = brillo == Brightness.dark;
     return Semantics(
       button: true,
       excludeSemantics: true,
@@ -223,15 +227,15 @@ class _MarcaGrupo extends StatelessWidget {
         ),
         child: DecoratedBox(
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: oscuro ? const Color(0xFF143A2A) : Colors.white,
             shape: BoxShape.circle,
-            border: Border.all(color: colorFuente(grupo.fuentePrincipal), width: 3),
+            border: Border.all(color: colorFuente(grupo.fuentePrincipal, brillo), width: 3),
             boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 3, offset: Offset(0, 1))],
           ),
           child: Center(
             child: Text(
               n >= 1000 ? '${(n / 1000).round()} mil' : '$n',
-              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFF1A1F1C)),
+              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: oscuro ? Colors.white : const Color(0xFF1A1F1C)),
             ),
           ),
         ),
@@ -255,7 +259,7 @@ class _AnilloSeleccion extends StatelessWidget {
           point: seleccionado.posicion,
           radius: _radio(seleccionado) + 6,
           color: Colors.transparent,
-          borderColor: VigiaColors.texto, // el mapa siempre es claro
+          borderColor: Theme.of(context).colorScheme.onSurface,
           borderStrokeWidth: 2.5,
         ),
       ],

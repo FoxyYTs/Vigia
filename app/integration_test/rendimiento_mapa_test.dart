@@ -56,6 +56,16 @@ void main() {
         await tester.pump(const Duration(milliseconds: 300));
       }
     });
+    // Que terminen de cargar y aparecer los tiles del último zoom: así se mide
+    // el mapa en reposo y no la carga.
+    for (var i = 0; i < 30; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await binding.traceAction(reportKey: 'mapa_31d_quieto', () async {
+      for (var i = 0; i < 60; i++) {
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+    });
     await binding.traceAction(reportKey: 'mapa_31d_seleccionar', () async {
       // Seleccionar redibuja el mapa: aquí se ve si reconstruye todas las capas.
       for (final f in focos.focos.take(10)) {
