@@ -11,6 +11,7 @@ from apps.usuarios.views import (
     RegistroView,
     TokenView,
     YoView,
+    version_app_view,
 )
 
 router = SimpleRouter()
@@ -26,4 +27,5 @@ urlpatterns = [
     path("auth/recuperar/", RecuperarSolicitudView.as_view(), name="recuperar"),
     path("auth/recuperar/confirmar/", RecuperarConfirmacionView.as_view(), name="recuperar-confirmar"),
     path("auth/yo/", YoView.as_view(), name="yo"),
+    path("app/version/", version_app_view, name="version-app"),
 ] + router.urls

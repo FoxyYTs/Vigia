@@ -25,6 +25,7 @@ import 'screens/reportes_screen.dart';
 import 'screens/recuperar_screen.dart';
 import 'screens/registro_screen.dart';
 import 'screens/rutas.dart';
+import 'widgets/verificar_version.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -67,7 +68,7 @@ class VigiaApp extends StatelessWidget {
             value: Theme.of(context).brightness == Brightness.dark
                 ? SystemUiOverlayStyle.light
                 : SystemUiOverlayStyle.dark,
-            child: child!,
+            child: VerificarVersion(api: api, child: child!),
           ),
           locale: const Locale('es', 'CO'),
           supportedLocales: const [Locale('es', 'CO'), Locale('es')],

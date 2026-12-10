@@ -7,6 +7,9 @@ reconstruyeron a partir de los PR; la primera etiqueta publicada es `v0.4.0`.
 
 ## [Sin publicar]
 
+### Agregado
+- Versión mínima de la app: `GET /api/app/version/` devuelve `APP_VERSION_MINIMA` (del `.env`, por defecto `0.0.0`). Si la app Android es más vieja, muestra «Actualiza Vigía» con el enlace a Google Play en lugar de la app. Sin red o con error del servidor, la app abre normal; en web no aplica.
+
 ### Cambiado
 - Correo de recuperación de contraseña: el código ya no va en el asunto (se veía en las notificaciones y en la bandeja sin abrir el correo) y el correo tiene una versión HTML con la estética de la app (barra verde con la marca, tarjeta y código destacado), además del texto plano.
 
