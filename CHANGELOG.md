@@ -7,6 +7,8 @@ reconstruyeron a partir de los PR; la primera etiqueta publicada es `v0.4.0`.
 
 ## [Sin publicar]
 
+## [0.9.0] — 2026-12-09 · Camino a la 1.0: mapa oscuro, sesiones y despliegue
+
 ### Agregado
 - Mapa oscuro (#102): con el tema oscuro, el mapa base es vectorial (estilo Fiord de OpenFreeMap, gratis y sin clave) con `flutter_map_vector_tiles`, sin cambiar de motor: clústeres, brújula, selección y accesibilidad siguen iguales. El estilo va dentro de la app (`app/assets/mapa/fiord.json`, generado con `scripts/estilo_mapa_oscuro.py`): etiquetas sin mayúsculas y departamentos y países más tenues, y carga desde el arranque. En claro se queda OpenStreetMap.
 - Colores del tema oscuro: focos FIRMS coral `#FF8A65` e INPE azul cielo `#8EC5FF` (3:1 o más sobre el mapa, con prueba) y clústeres en verde bosque `#143A2A` con el número en blanco. Los controles sobre el mapa siguen el tema de la app.
@@ -226,7 +228,8 @@ reconstruyeron a partir de los PR; la primera etiqueta publicada es `v0.4.0`.
 - API REST con JWT y permisos por rol (#25).
 - Filtro de focos fuera de Colombia (#26).
 
-[Sin publicar]: https://github.com/FoxyYTs/Vigia/compare/v0.8.1...develop
+[Sin publicar]: https://github.com/FoxyYTs/Vigia/compare/v0.9.0...develop
+[0.9.0]: https://github.com/FoxyYTs/Vigia/releases/tag/v0.9.0
 [0.8.1]: https://github.com/FoxyYTs/Vigia/releases/tag/v0.8.1
 [0.8.0]: https://github.com/FoxyYTs/Vigia/releases/tag/v0.8.0
 [0.7.0]: https://github.com/FoxyYTs/Vigia/releases/tag/v0.7.0

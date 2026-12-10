@@ -95,7 +95,7 @@ GitFlow: `main` solo para releases estables, `develop` como rama de integración
 
 ## Estado
 
-Versión 0.8.1 (mejoras para producción en Play: rendimiento del mapa, clústeres, brújula, modo oscuro, recuperar contraseña, skeletons de carga y resumen del bot de Telegram). Lo que ya funciona:
+Versión 0.9.0 (camino a la 1.0: mapa oscuro vectorial, sesión de 30 días en Android, versión mínima de la app y despliegue sin Flutter en el servidor). Lo que ya funciona:
 
 - ✅ `apps/satelital`: `FocoIncendio` + `ClienteNasaFirms` (tiempo real e histórico) +
   `ClienteInpeQueimadas` (WFS, capa `bdqueimadas2:focos` filtrada por Colombia). Probados contra las
