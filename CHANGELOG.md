@@ -7,6 +7,9 @@ reconstruyeron a partir de los PR; la primera etiqueta publicada es `v0.4.0`.
 
 ## [Sin publicar]
 
+### Corregido
+- Política de privacidad (`privacidad.html`): el encabezado ahora dice «Política de privacidad (Privacy Policy)», como exige Google Play (rechazo del 16-dic-2026); «Política de tratamiento de datos personales» queda como subtítulo. El contenido no cambia.
+
 ## [0.9.0] — 2026-12-09 · Camino a la 1.0: mapa oscuro, sesiones y despliegue
 
 ### Agregado
